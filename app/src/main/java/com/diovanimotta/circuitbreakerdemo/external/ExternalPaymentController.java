@@ -1,7 +1,6 @@
 package com.diovanimotta.circuitbreakerdemo.external;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,10 +19,9 @@ import java.util.concurrent.atomic.AtomicReference;
  * demo script can flip it between healthy and failing without restarting
  * the app.
  */
+@Slf4j
 @RestController
 public class ExternalPaymentController {
-
-    private static final Logger log = LoggerFactory.getLogger(ExternalPaymentController.class);
 
     private final AtomicReference<ExternalMode> mode = new AtomicReference<>(ExternalMode.OK);
 

@@ -1,8 +1,7 @@
 package com.diovanimotta.circuitbreakerdemo.payment;
 
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.web.client.ClientHttpRequestFactories;
 import org.springframework.boot.web.client.ClientHttpRequestFactorySettings;
 import org.springframework.http.client.ClientHttpRequestFactory;
@@ -17,10 +16,10 @@ import java.util.Map;
  * circuit breaker. When the circuit is OPEN, calls fail fast straight to
  * {@link #fallback} without ever reaching the external service.
  */
+@Slf4j
 @Component
 public class PaymentClient {
 
-    private static final Logger log = LoggerFactory.getLogger(PaymentClient.class);
     private static final String EXTERNAL_PAYMENT_URL = "http://localhost:8080/external/payments";
 
     private final RestClient restClient;
