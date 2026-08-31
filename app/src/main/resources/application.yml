@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: circuit-breaker-demo
+
+server:
+  port: 8080
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      externalPayment:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,circuitbreakers,circuitbreakerevents
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.diovanimotta.circuitbreakerdemo: INFO
